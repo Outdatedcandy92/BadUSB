@@ -32,7 +32,7 @@ finding a small LDO was kinda tough but not as hard as the MCU, since I'm just s
 
 After selecting these I kinda just skimmed over their datasheets and just layed out the components in the PCB editor to get a feel for their size.
 
-![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTQ0MjEsInB1ciI6ImJsb2JfaWQifX0=--2b009b2c6051897c936aa9ad5df50d07fc06a778/image.png)
+![image](https://hc-cdn.hel1.your-objectstorage.com/s/v3/61cd77ab8f2cc8c8400a8b2e09983ae4b187d23d_image.webp)
 
 ---
 
@@ -42,12 +42,12 @@ I was pretty much locked in for the entirety of yesterday and started to work on
 It's been a while since I've worked with a STM32 MCU, so figuring that part took an embarrassingly long time for me ☠️. The EMMC chip wiring was very straightforward as I only need to add decoupling capacitors for its power pins and that was it. 
 After figuring out how to wire up the MCU I pretty much finished the schematics (only the SDIO interface was pending)
 
-![Screenshot 2025-11-25 190955](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTQ2NTEsInB1ciI6ImJsb2JfaWQifX0=--6b671e115e9b825af17a3ed5d0a6c3dfc0172fc3/Screenshot%202025-11-25%20190955.png)
+![Screenshot 2025-11-25 190955](https://hc-cdn.hel1.your-objectstorage.com/s/v3/a8cb81a2fc0e11fb51e281496224a69570b286b7_screenshot_2025-11-25_190955.webp)
 
 
 After getting all the passives in I went over to the PCB editor to just see the componenet layout and how everything would come together.
 
-![Screenshot 2025-11-25 190945](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTQ2NTIsInB1ciI6ImJsb2JfaWQifX0=--b5ffaddf85dca394175e041c71c9181d922cab93/Screenshot%202025-11-25%20190945.png)
+![Screenshot 2025-11-25 190945](https://hc-cdn.hel1.your-objectstorage.com/s/v3/aead429a251fd3283f4b94a4ca7c42cb556f9a9c_screenshot_2025-11-25_190945.webp)
 
 It's not hard to notice that making this on a single sided board is practically impossible while keeping the size small, So I've decided to place my MCU and EMMC on top layer and then most of the passives at the bottom. I'm currently using 0402s for my passives but I think they're too big and I will most likely switch over to 0201s later.
 
@@ -63,10 +63,10 @@ After doing the PCB layout I came back to the schematic editor to wire up the EM
 After a shit ton of more research I found a good alternative for the MCU. The new MCU is the `STM32F405RGT6` its a 10x10 LQFP package. It's a bit bigger but atleast it's got all the SDIO pins available, as a bonus it's also a whole lot cheaper, its only around ~$4/p.
 
 And after finalizing the MCU I speed ran the schematics in under an hour
-![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTUzNzUsInB1ciI6ImJsb2JfaWQifX0=--0b656704464ef6dc5d5087108f7ff027f9c8de4a/image.png)
+![image](/https://hc-cdn.hel1.your-objectstorage.com/s/v3/ebafecc2032676e2ebc1efbcbd558611550672d7_image.webp)
 
 Moving on the PCB, this was a bit difficult because I wanted to keep the cost as low as possible so no via in pad or small vias. This was problematic because of the fine pitched BGA package of the flash. Luckily the flash has a lot of NC pins which after some searching I found were safe to route wires through. This was a life saver and helped me fanout the SDIO.
-![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTUzODEsInB1ciI6ImJsb2JfaWQifX0=--0a9131de83a2ef9ea0b9b53d2ba650ee959c9ab6/image.png)
+![image](https://hc-cdn.hel1.your-objectstorage.com/s/v3/f8cc681e0df9681cdf9b860ab6ee8c88d5d2ab1e_image.webp)
  
 ---
 
@@ -77,16 +77,18 @@ Changed the board dimensions a bit cause of the new big 10x10 MCU,I ended up wit
 Fanning out the SDIO pins was pretty awful and the SDIO pinout on my STM32 MCU also did not help, I ended up having to have the EMMC data traces on two layers. I went with a 4 layer board for solid reference planes for my data traces. The stackup was SIG/GND/PWR/SIG.
 
 This was my chopped fanout for the emmc chip
-![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTg1NzMsInB1ciI6ImJsb2JfaWQifX0=--4076451061221942114ef8be406350b5e07ff935/image.png)
- ![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTg1NzQsInB1ciI6ImJsb2JfaWQifX0=--17c3430c04334c165e0deb6a56f5c879f04bd44e/image.png)
+![image](https://hc-cdn.hel1.your-objectstorage.com/s/v3/e9100d926794ac93c921d048af241962256b44c6_image.webp)
+ ![image](https://hc-cdn.hel1.your-objectstorage.com/s/v3/cf242c72c3502b36941511da0ec42f9545292030_image.webp)
 
 
 Here's what the final PCB looks like
-![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTg1NzksInB1ciI6ImJsb2JfaWQifX0=--999c6dccb4ef46cfbfbfc5d9051c9dcf6d469cfa/image.png)![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTg1ODAsInB1ciI6ImJsb2JfaWQifX0=--7c8cc8b0edffb7adb111aea9fc7dc71351fb425c/image.png)
+![image](https://hc-cdn.hel1.your-objectstorage.com/s/v3/85a1d6eef47d065c0f2a063eda9a11aef31e0326_image.webp)
+
+![image](https://hc-cdn.hel1.your-objectstorage.com/s/v3/53988c182ea8aad61c42bd6816007cdbce4e90fc_image.webp)
 
 
 This is what my final PCB looked like (zones turned off)
-![image](/user-attachments/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTg1NzYsInB1ciI6ImJsb2JfaWQifX0=--594d35e3cd46fd53f919687056052cb4d97cbed1/image.png)
+![image](https://hc-cdn.hel1.your-objectstorage.com/s/v3/efaf85d246ed23c8aab2e07fca83a5b6f29c34b8_image.webp)
 
 as you can see I clearly didn't bother with any length tuning for the EMMC lines as it's pretty pointless for this project as the MCU speed is just not that fast enough for any skews to happen.
 
